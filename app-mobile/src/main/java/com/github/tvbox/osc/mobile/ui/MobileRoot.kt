@@ -434,11 +434,12 @@ fun MobileRoot() {
     /** 首页主题打开了二级分类页：这时不显示底部导航 */
     var homeSubPage by remember { mutableStateOf(false) }
     var showAbout by remember { mutableStateOf(false) }
+    val startupSplashActive = com.github.tvbox.osc.mobile.ui.splash.LocalStartupSplashActive.current
     var showOpenSourceLetter by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(tab) {
-        if (tab == Tab.Home && OpenSourceLetterPrefs.shouldAutoShow()) {
+    LaunchedEffect(tab, startupSplashActive) {
+        if (!startupSplashActive && tab == Tab.Home && OpenSourceLetterPrefs.shouldAutoShow()) {
             kotlinx.coroutines.delay(450)
-            if (tab == Tab.Home && OpenSourceLetterPrefs.shouldAutoShow()) {
+            if (!startupSplashActive && tab == Tab.Home && OpenSourceLetterPrefs.shouldAutoShow()) {
                 OpenSourceLetterPrefs.markAutoShownThisSession()
                 showOpenSourceLetter = true
             }
@@ -2083,7 +2084,7 @@ fun MobileRoot() {
                         ),
                     )
                 }
-                if (tab == Tab.Home && tmdbStack.isEmpty() && !homeSubPage && !imeVisible &&
+                if (!startupSplashActive && tab == Tab.Home && tmdbStack.isEmpty() && !homeSubPage && !imeVisible &&
                     !vpmSkinActive &&
                     !showPush && !showApiPicker && openingItem == null && tmdbMatchLoading == null) {
                     val starState = com.github.tvbox.osc.mobile.plugins.rememberOpenSourceStarState()
